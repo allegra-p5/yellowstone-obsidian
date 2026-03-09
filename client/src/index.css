@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #0a0a0a;
+    color: #f5f2eb;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  ::selection {
+    background-color: rgba(197, 164, 74, 0.3);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #111111;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2d2d2d;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3d3d3d;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-9 py-4 bg-gold text-obsidian-950 font-body font-bold
+           hover:bg-gold-light transition-all duration-300 text-sm uppercase tracking-[1.5px];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-9 py-4 border border-cream/25 text-cream font-body font-semibold
+           hover:border-gold hover:text-gold transition-all duration-300 text-sm uppercase tracking-[1.5px];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-6 py-3 text-warm-gray font-body font-medium
+           hover:text-cream transition-all duration-300 text-sm;
+  }
+
+  .card {
+    @apply bg-white/[0.03] border border-white/[0.08];
+  }
+
+  .card-hover {
+    @apply card hover:border-gold/30 transition-all duration-300;
+  }
+
+  .card-light {
+    @apply bg-white border border-cream-dark;
+  }
+
+  .card-light-hover {
+    @apply card-light hover:border-gold hover:shadow-[0_8px_32px_rgba(0,0,0,0.06)] transition-all duration-300;
+  }
+
+  .input-field {
+    @apply w-full bg-obsidian-900/80 border border-white/10 px-4 py-3 text-cream font-body
+           placeholder:text-warm-gray/50 focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/20 transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-xs font-body font-semibold uppercase tracking-[3px] text-gold mb-2;
+  }
+
+  .section-label {
+    @apply font-body text-[11px] font-semibold text-gold tracking-[3px] uppercase mb-4;
+  }
+
+  .section-heading {
+    @apply font-display font-bold text-[clamp(32px,3.5vw,48px)] leading-[1.15] tracking-tight;
+  }
+
+  .section-heading-dark {
+    @apply section-heading text-obsidian-950;
+  }
+
+  .section-heading-light {
+    @apply section-heading text-cream;
+  }
+
+  .section-body {
+    @apply font-body text-[17px] leading-[1.7] max-w-[640px];
+  }
+
+  .section-body-dark {
+    @apply section-body text-obsidian-600;
+  }
+
+  .section-body-light {
+    @apply section-body text-cream/65;
+  }
+
+  .stat-value {
+    @apply font-display font-bold text-[32px] text-cream mb-1;
+  }
+
+  .stat-label {
+    @apply font-body text-[11px] font-medium uppercase tracking-[2px] text-warm-gray;
+  }
+
+  .gold-divider {
+    @apply h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent;
+  }
+
+  /* Section backgrounds */
+  .bg-section-light {
+    background-color: #faf8f4;
+  }
+
+  .bg-section-dark {
+    background: linear-gradient(170deg, #0a0a0a 0%, #111111 50%, #142840 100%);
+  }
+
+  .bg-section-navy {
+    background: linear-gradient(170deg, #1a3a5c 0%, #142840 100%);
+  }
+
+  /* Agent chat */
+  .chat-bubble-user {
+    @apply bg-obsidian-700/60 border border-obsidian-600/30 rounded-lg rounded-br-sm px-4 py-3 ml-auto max-w-[80%];
+  }
+
+  .chat-bubble-agent {
+    @apply bg-obsidian-800/40 border border-white/[0.06] rounded-lg rounded-bl-sm px-4 py-3 mr-auto max-w-[80%];
+  }
+}
+
+/* Geometric pattern overlay */
+.geo-pattern::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 60px, #c5a44a 60px, #c5a44a 61px);
+  pointer-events: none;
+}
+
+/* Staggered animations */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
